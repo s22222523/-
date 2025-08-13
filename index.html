@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>經驗值計算器</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    table {
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px 15px;
+        text-align: center;
+    }
+    th {
+        background-color: #B7DEE8;
+    }
+    .calc {
+        background-color: #FFF2CC;
+    }
+    input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 5px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<table>
+    <tr><th>項目</th><th>數值</th></tr>
+    <tr><td>輸入_小時</td><td><input type="number" id="hours" step="0.01"></td></tr>
+    <tr><td>輸入_分鐘</td><td><input type="number" id="minutes" step="0.01"></td></tr>
+    <tr><td>輸入_經驗值%</td><td><input type="number" id="expGain" step="0.0001"></td></tr>
+    <tr><td>輸入_當前經驗值%</td><td><input type="number" id="currentExp" step="0.0001"></td></tr>
+    <tr class="calc"><td>總小時數</td><td id="totalHours"></td></tr>
+    <tr class="calc"><td>每小時經驗值%</td><td id="perHourExp"></td></tr>
+    <tr class="calc"><td>每日經驗值%</td><td id="perDayExp"></td></tr>
+    <tr class="calc"><td>剩餘經驗%</td><td id="remainingExp"></td></tr>
+    <tr class="calc"><td>預估剩餘天數</td><td id="daysLeft"></td></tr>
+</table>
+
+<script>
+function calculate() {
+    let hours = parseFloat(document.getElementById('hours').value) || 0;
+    let minutes = parseFloat(document.getElementById('minutes').value) || 0;
+    let expGain = parseFloat(document.getElementById('expGain').value) || 0;
+    let currentExp = parseFloat(document.getElementById('currentExp').value) || 0;
+
+    let totalHours = hours + (minutes / 60);
+    let perHourExp = totalHours > 0 ? expGain / totalHours : 0;
+    let perDayExp = perHourExp * 24;
+    let remainingExp = 100 - currentExp;
+    let daysLeft = perDayExp > 0 ? remainingExp / perDayExp : 0;
+
+    document.getElementById('totalHours').textContent = totalHours.toFixed(2);
+    document.getElementById('perHourExp').textContent = perHourExp.toFixed(6);
+    document.getElementById('perDayExp').textContent = perDayExp.toFixed(3);
+    document.getElementById('remainingExp').textContent = remainingExp.toFixed(4);
+    document.getElementById('daysLeft').textContent = daysLeft.toFixed(2);
+}
+
+document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calculate);
+});
+</script>
+
+</body>
+</html>
